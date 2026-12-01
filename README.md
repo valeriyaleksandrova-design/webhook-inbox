@@ -6,6 +6,8 @@ A small Laravel app that sits between a webhook **sender** and the place you act
 - **Deliver reliably.** Accepted events go through a queue and are forwarded with retries and backoff. 5xx, 408, 429 and network errors are retried; other 4xx answers are treated as permanent.
 - **See everything.** A dashboard shows each event, how it was deduplicated, every delivery attempt with status code and timing, and lets you replay a delivery.
 
+**Live demo:** https://webhook-inbox-production-ygqbbl.laravel.cloud — running on Laravel Cloud (Singapore) with Serverless Postgres and a queue worker. The dashboard is behind basic auth; credentials on request.
+
 ## Why I built it
 
 I work in Customer Success for a sales-automation platform, and a recurring client problem is reply webhooks that arrive without an event id. When the sender retries, or the same reply is delivered twice, downstream tools such as CRMs, Slack channels and Make scenarios end up with duplicates. The usual answer is "make your receiver idempotent", which is easy to say to a client and hard for them to do.

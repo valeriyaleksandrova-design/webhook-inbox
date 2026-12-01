@@ -10,7 +10,7 @@ A small Laravel app that sits between a webhook **sender** and the place you act
 
 ![Dashboard: one unique event, one duplicate blocked](docs/screenshots/dashboard.png)
 
-![Latest events: a reply deduplicated by payload fields](docs/screenshots/events.png)
+![Latest events: one reply deduplicated by payload fields, one delivered on the 3rd attempt after two 503s](docs/screenshots/events.png)
 
 ## Why I built it
 

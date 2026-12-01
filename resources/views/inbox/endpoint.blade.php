@@ -41,6 +41,12 @@
     <h2>Events</h2>
     <div class="card">
         @include('inbox._events', ['events' => $events])
-        {{ $events->links('pagination::simple-default') }}
+        @if ($events->hasPages())
+            <p>
+                @if ($events->previousPageUrl())<a href="{{ $events->previousPageUrl() }}">← Newer</a>@endif
+                <span class="muted">Page {{ $events->currentPage() }} of {{ $events->lastPage() }}</span>
+                @if ($events->nextPageUrl())<a href="{{ $events->nextPageUrl() }}">Older →</a>@endif
+            </p>
+        @endif
     </div>
 @endsection

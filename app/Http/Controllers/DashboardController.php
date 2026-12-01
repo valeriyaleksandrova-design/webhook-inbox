@@ -60,7 +60,7 @@ class DashboardController extends Controller
             'slug' => $slug,
             'forward_url' => $data['forward_url'] ?? null,
             'signing_secret' => $data['signing_secret'] ?? null,
-            'idempotency_header' => $data['idempotency_header'] ?: 'Idempotency-Key',
+            'idempotency_header' => ($data['idempotency_header'] ?? null) ?: 'Idempotency-Key',
             'dedup_fields' => self::parseFields($data['dedup_fields'] ?? null),
             'max_attempts' => $data['max_attempts'] ?? 4,
         ]);
